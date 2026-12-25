@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import { LiveKitRoom, VideoConference } from '@livekit/components-react';
@@ -41,35 +41,35 @@ function Home() {
         <div className="eyebrow"><span className="eyebrow-line" /> ONE-TO-ONE VIDEO MEETINGS</div>
         <h1>Good conversations<br />start with <span>one click.</span></h1>
         <p className="hero-description">Bring people closer, wherever they are. Start a face-to-face conversation in seconds with a simple meeting link.</p>
-        <div className="hero-points"><span><i>Γ£ô</i> Crystal-clear video</span><span><i>Γ£ô</i> Instant meeting rooms</span><span><i>Γ£ô</i> Easy link sharing</span></div>
+        <div className="hero-points"><span><i>✓</i> Crystal-clear video</span><span><i>✓</i> Instant meeting rooms</span><span><i>✓</i> Easy link sharing</span></div>
         <div className="hero-visual"><div className="visual-glow" /><div className="visual-card">
-          <div className="visual-top"><span className="visual-live"><b /> LIVE PREVIEW</span><span>ΓÇóΓÇóΓÇó</span></div>
+          <div className="visual-top"><span className="visual-live"><b /> LIVE PREVIEW</span><span>•••</span></div>
           <div className="visual-avatar">G</div><div className="visual-caption"><strong>Your next conversation</strong><span>Just a click away</span></div>
           <div className="visual-wave">{Array.from({length:15},(_,i)=><i key={i}/>)}</div>
-        </div><div className="floating-chip"><span>Γ£ª</span> Made for meaningful moments</div></div>
+        </div><div className="floating-chip"><span>★</span> Made for meaningful moments</div></div>
       </div>
       <div className="action-column">
         <form className="action-card create-card" onSubmit={createMeeting}>
-          <div className="card-icon">Γåù</div><div className="card-kicker">START SOMETHING NEW</div><h2>Create a meeting</h2>
+          <div className="card-icon">+</div><div className="card-kicker">START SOMETHING NEW</div><h2>Create a meeting</h2>
           <p>Set up a private room and invite someone to join you.</p>
           <label htmlFor="displayName">Your name</label>
           <input id="displayName" value={name} onChange={e=>setName(e.target.value)} maxLength={80} required placeholder="How should people call you?" />
-          <button className="primary-button" disabled={busy || !name.trim()}>{busy ? <><span className="button-spinner"/> Creating roomΓÇª</> : <>Create meeting <span>Γåù</span></>}</button>
+          <button className="primary-button" disabled={busy || !name.trim()}>{busy ? <><span className="button-spinner"/> Creating room...</> : <>Create meeting <span>+</span></>}</button>
         </form>
         <form className="action-card join-card" onSubmit={joinMeeting}>
-          <div className="join-heading"><div className="card-icon muted-icon">Γîü</div><div><div className="card-kicker">GOT AN INVITATION?</div><h2>Join a meeting</h2></div></div>
+          <div className="join-heading"><div className="card-icon muted-icon">↗</div><div><div className="card-kicker">GOT AN INVITATION?</div><h2>Join a meeting</h2></div></div>
           <p>Paste the invite link or enter the room code.</p>
           <label htmlFor="roomCode">Meeting link or code</label>
-          <div className="join-input-row"><input id="roomCode" value={roomCode} onChange={e=>setRoomCode(e.target.value)} placeholder="Paste link or room code" /><button className="join-button" type="submit" disabled={!name.trim() || !roomCode.trim()}>Join <span>ΓåÆ</span></button></div>
+          <div className="join-input-row"><input id="roomCode" value={roomCode} onChange={e=>setRoomCode(e.target.value)} placeholder="Paste link or room code" /><button className="join-button" type="submit" disabled={!name.trim() || !roomCode.trim()}>Join <span>→</span></button></div>
           <div className="name-hint">Joining as <strong>{name.trim() || 'your display name'}</strong></div>
         </form>
         {error && <div className="error-toast" role="alert">{error}</div>}
       </div>
     </section>
     <section className="feature-strip">
-      <div><span className="feature-icon">Γùë</span><div><strong>Face-to-face, instantly</strong><small>No complicated setup</small></div></div>
-      <div><span className="feature-icon">Γîü</span><div><strong>Share with one link</strong><small>Invite anyone, anywhere</small></div></div>
-      <div><span className="feature-icon">Γ£º</span><div><strong>Stay in the moment</strong><small>Simple tools that just work</small></div></div>
+      <div><span className="feature-icon">●</span><div><strong>Face-to-face, instantly</strong><small>No complicated setup</small></div></div>
+      <div><span className="feature-icon">↗</span><div><strong>Share with one link</strong><small>Invite anyone, anywhere</small></div></div>
+      <div><span className="feature-icon">★</span><div><strong>Stay in the moment</strong><small>Simple tools that just work</small></div></div>
     </section>
     <footer className="home-footer"><Brand /><span>Built for clear, reliable conversations.</span><span>┬⌐ {new Date().getFullYear()} GoPratle Connect</span></footer>
   </main>;
@@ -119,16 +119,16 @@ function Room() {
       <div className="invite-copy"><div className="eyebrow"><span className="eyebrow-line"/> YOU'VE BEEN INVITED</div>
         <h1>You're one step<br/>away from <span>connecting.</span></h1>
         <p>Enter your name and step into the conversation. Your meeting is ready when you are.</p>
-        <div className="invite-room"><span className="room-symbol">Γîÿ</span><div><small>MEETING ROOM</small><strong>{roomName}</strong></div><span className="room-status"><i/> READY</span></div>
+        <div className="invite-room"><span className="room-symbol">◉</span><div><small>MEETING ROOM</small><strong>{roomName}</strong></div><span className="room-status"><i/> READY</span></div>
       </div>
       <form className="invite-card" onSubmit={join}>
-        <div className="invite-card-icon">Γåù</div><div className="card-kicker">WELCOME IN</div><h2>Join the conversation</h2>
+        <div className="invite-card-icon">+</div><div className="card-kicker">WELCOME IN</div><h2>Join the conversation</h2>
         <p>How would you like to appear to others?</p>
         <label htmlFor="joinName">Your display name</label>
         <input id="joinName" value={displayName} onChange={e=>setDisplayName(e.target.value)} required maxLength={80} placeholder="Enter your name" autoComplete="name"/>
-        <button className="primary-button" disabled={busy || !displayName.trim()}>{busy ? <><span className="button-spinner"/> Joining roomΓÇª</> : <>Join meeting <span>ΓåÆ</span></>}</button>
+        <button className="primary-button" disabled={busy || !displayName.trim()}>{busy ? <><span className="button-spinner"/> Joining room...</> : <>Join meeting <span>→</span></>}</button>
         {error && <p className="error-message" role="alert">{error}</p>}
-        <div className="privacy-note"><span>ΓÖó</span> Your browser may ask for camera and microphone access.</div>
+        <div className="privacy-note"><span>i</span> Your browser may ask for camera and microphone access.</div>
       </form>
     </section>
     <footer className="invite-footer">GoPratle Connect <span>┬╖</span> Simple. Private. Connected.</footer>
@@ -138,7 +138,7 @@ function Room() {
     <header className="call-topbar call-topbar-upgraded">
       <div className="call-brand-group"><Brand/><span className="call-secure-tag"><i/> PRIVATE CALL</span></div>
       <div className="call-topbar-center"><span className="call-live-dot"/> LIVE NOW <span className="topbar-divider">/</span><span className="call-room-name">{roomName}</span></div>
-      <div className="call-topbar-actions"><div className="duration-wrap"><span className="duration-label">CALL TIME</span><span className="call-duration">{time}</span></div><button className="copy-link-button" onClick={copyInvite}><span>Γåù</span> Copy invite</button></div>
+      <div className="call-topbar-actions"><div className="duration-wrap"><span className="duration-label">CALL TIME</span><span className="call-duration">{time}</span></div><button className="copy-link-button" onClick={copyInvite}><span>+</span> Copy invite</button></div>
     </header>
     <div className="call-context-bar"><div><strong>You're connected</strong><span>Your video meeting is live. Share the invite link to bring someone in.</span></div><span className="call-room-chip">ROOM&nbsp; {roomName}</span></div>
     <div className="conference-wrap conference-wrap-upgraded">
@@ -148,7 +148,7 @@ function Room() {
       </LiveKitRoom>
     </div>
     <footer className="call-footer"><span><i/> End-to-end media transport powered by LiveKit</span><span>GoPratle Connect <b>┬╖</b> Stay connected</span></footer>
-    {notice && <div className="toast-message" role="status"><span>Γ£ô</span>{notice}</div>}
+    {notice && <div className="toast-message" role="status"><span>✓</span>{notice}</div>}
   </div>;
 }
 
