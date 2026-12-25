@@ -1,56 +1,265 @@
+<div align="center">
+
 # GoPratle Connect
 
-A one-to-one real-time video meeting application built with React, Express, MongoDB, LiveKit and Socket.IO.
+### Real-time conversations. One link away.
+
+A full-stack, one-to-one video meeting application with shareable meeting rooms, live audio/video, screen sharing and in-call chat.
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20App-14B8A6?style=for-the-badge&logo=vercel&logoColor=white)](https://gopratle-connect.vercel.app)
+[![GitHub](https://img.shields.io/badge/GitHub-Source%20Code-181717?style=for-the-badge&logo=github)](https://github.com/aman07052005/gopratle-connect)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+
+</div>
+
+---
+
+## Overview
+
+**GoPratle Connect** makes it easy to start a private one-to-one video conversation. A host creates a meeting, shares its invite URL, and another participant joins through the link. The meeting interface provides the essential controls needed during a call.
+
+The project combines a React frontend, an Express API, MongoDB persistence, LiveKit-powered real-time media and Socket.IO communication.
+
+## Product Preview
+
+<div align="center">
+
+### Meeting Lobby
+
+<img src="docs/screenshots/homepage.png" alt="GoPratle Connect meeting lobby" width="100%"/>
+
+*Create a meeting or join an existing room using an invitation link or room code.*
+
+### Live Meeting Room
+
+<img src="docs/screenshots/meeting-room.png" alt="GoPratle Connect live meeting room with participant video areas anonymized" width="100%"/>
+
+*Live meeting interface with participant tiles and in-call controls. Participant video has been blurred for privacy.*
+
+</div>
+
+## Features
+
+| Feature | Description |
+|---|---|
+| **Create a meeting** | Generate a unique meeting room from the landing page. |
+| **Invite links** | Share a room URL so another participant can join. |
+| **Join a meeting** | Join with an invitation URL or room code. |
+| **Real-time audio & video** | LiveKit-powered media rooms for browser-based calls. |
+| **Microphone controls** | Mute and unmute during a call. |
+| **Camera controls** | Enable or disable the camera. |
+| **Screen sharing** | Share your screen during a meeting. |
+| **In-call chat** | Access chat from the meeting interface. |
+| **Responsive interface** | Dedicated lobby, invite and meeting-room experiences. |
+
+## Tech Stack
+
+<div align="center">
+
+[![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)](https://vite.dev/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=222)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Express](https://img.shields.io/badge/Express-000000?style=flat&logo=express&logoColor=white)](https://expressjs.com/)
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Socket.IO](https://img.shields.io/badge/Socket.IO-010101?style=flat&logo=socketdotio&logoColor=white)](https://socket.io/)
+[![LiveKit](https://img.shields.io/badge/LiveKit-111827?style=flat)](https://livekit.io/)
+[![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)](https://vercel.com/)
+[![Render](https://img.shields.io/badge/Render-46E3B7?style=flat&logo=render&logoColor=black)](https://render.com/)
+
+</div>
+
+| Layer | Technology | Responsibility |
+|---|---|---|
+| Frontend | React 18, Vite, React Router | Lobby, invite flow and meeting interface |
+| API | Node.js, Express | Meeting creation and participant join endpoints |
+| Database | MongoDB, Mongoose | Persistent meeting and chat-related data models |
+| Real-time media | LiveKit Cloud, WebRTC | Audio/video rooms and participant media |
+| Real-time events | Socket.IO | Application-level real-time communication |
+| Frontend hosting | Vercel | Production web application |
+| Backend hosting | Render | Express API service |
 
 ## Architecture
 
-- **React + Vite**: meeting lobby and call interface.
-- **Express**: REST API for creating meetings, joining, and retrieving chat history.
-- **MongoDB**: persistent meeting, participant and chat records.
-- **LiveKit Cloud**: WebRTC media rooms, audio/video transport and network traversal.
-- **Socket.IO**: real-time chat delivery and meeting events.
-- **Vercel + Render**: frontend and backend deployment targets.
+```mermaid
+flowchart TD
+    A[Participant A - Browser] -->|HTTPS| F[React + Vite Frontend]
+    B[Participant B - Browser] -->|Invite URL| F
+    F -->|REST API| E[Node.js + Express]
+    E -->|Read / Write| M[(MongoDB Atlas)]
+    F -->|Request access token| E
+    E -->|Generate participant token| L[LiveKit Cloud]
+    A <-->|WebRTC audio / video| L
+    B <-->|WebRTC audio / video| L
+    F <-->|Real-time events| S[Socket.IO]
+    E --- S
+```
 
-## Prerequisites
+### Meeting flow
 
-- Node.js 20+
-- MongoDB Atlas database
-- LiveKit Cloud project (server URL, API key and API secret)
+1. A participant enters a display name and creates a meeting.
+2. The frontend requests a new room from the Express API.
+3. The API creates the meeting record and returns the room details and invite URL.
+4. The host shares the invite URL with another participant.
+5. The participant opens the link and submits a display name.
+6. The backend issues the LiveKit connection token.
+7. Both participants connect to the same LiveKit room and communicate through the meeting UI.
 
-## Local setup
+## Getting Started
 
-### 1. Backend
+### Prerequisites
+
+- Node.js and npm
+- A MongoDB Atlas connection string (or a compatible MongoDB instance)
+- A LiveKit Cloud project with a server URL, API key and API secret
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/aman07052005/gopratle-connect.git
+cd gopratle-connect
+```
+
+### 2. Configure and run the backend
 
 ```bash
 cd server
-cp .env.example .env
 npm install
+```
+
+Create a `.env` file inside `server/`:
+
+```env
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=your_mongodb_connection_string
+CLIENT_ORIGIN=http://localhost:5173
+LIVEKIT_URL=your_livekit_server_url
+LIVEKIT_API_KEY=your_livekit_api_key
+LIVEKIT_API_SECRET=your_livekit_api_secret
+```
+
+Start the API:
+
+```bash
 npm run dev
 ```
 
-Fill in `MONGODB_URI`, `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` and `CLIENT_ORIGIN`.
+The backend runs at `http://localhost:5000`.
 
-### 2. Frontend
+### 3. Configure and run the frontend
+
+Open a second terminal:
 
 ```bash
 cd client
-cp .env.example .env
 npm install
+```
+
+Create a `.env` file inside `client/`:
+
+```env
+VITE_API_URL=http://localhost:5000
+VITE_SOCKET_URL=http://localhost:5000
+VITE_LIVEKIT_URL=your_livekit_server_url
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
-Set `VITE_API_URL=http://localhost:5000` and `VITE_LIVEKIT_URL` to your LiveKit server URL.
+Open the local URL printed by Vite (normally `http://localhost:5173`).
 
-Open the Vite URL printed in the terminal.
+## Deployment
 
-## First milestone
+| Component | Platform | URL |
+|---|---|---|
+| Frontend | Vercel | [gopratle-connect.vercel.app](https://gopratle-connect.vercel.app) |
+| Backend API | Render | [gopratle-connect-api.onrender.com](https://gopratle-connect-api.onrender.com) |
+| Health check | Render | [API health endpoint](https://gopratle-connect-api.onrender.com/health) |
 
-The starter establishes the project structure, API, MongoDB models, LiveKit token endpoint and browser UI shell. The next implementation pass adds the full meeting lobby, LiveKit room lifecycle, persistent chat UI, participant handling, reconnection UX and deployment hardening.
+### Production environment
 
-## Security notes
+Configure the frontend environment variables in Vercel:
 
-- Never expose the LiveKit API secret in the frontend.
-- Use short-lived LiveKit access tokens generated by the backend.
-- Restrict CORS to the deployed frontend origin.
-- Add rate limiting and stricter room authorization before public launch.
-- Use HTTPS in production; camera and microphone access require a secure context (localhost is also allowed).
+```env
+VITE_API_URL=https://gopratle-connect-api.onrender.com
+VITE_SOCKET_URL=https://gopratle-connect-api.onrender.com
+VITE_LIVEKIT_URL=your_livekit_server_url
+```
+
+Configure the backend environment variables in Render:
+
+- `NODE_ENV=production`
+- `MONGODB_URI`
+- `CLIENT_ORIGIN=https://gopratle-connect.vercel.app`
+- `LIVEKIT_URL`
+- `LIVEKIT_API_KEY`
+- `LIVEKIT_API_SECRET`
+
+> **Security:** Keep API secrets in the hosting provider's environment-variable settings. Never commit `.env` files or expose LiveKit secrets in frontend code.
+
+## Project Structure
+
+```text
+gopratle-connect/
+├── client/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── styles.css
+│   ├── index.html
+│   └── package.json
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── index.js
+│   │   └── socket.js
+│   ├── .env.example
+│   └── package.json
+├── docs/
+│   └── screenshots/
+│       ├── homepage.png
+│       └── meeting-room.png
+└── README.md
+```
+
+## Engineering Highlights
+
+- **Separated frontend and backend:** React handles the user experience while Express exposes the application API.
+- **Dedicated media infrastructure:** LiveKit handles real-time media transport rather than routing video streams through the application server.
+- **Persistent data layer:** MongoDB stores application records independently of the frontend deployment.
+- **Shareable room workflow:** Unique room identifiers make it straightforward to invite another participant.
+- **Independent deployments:** Frontend and backend can be built and deployed separately.
+
+## Future Improvements
+
+- Stronger meeting-room authorization and participant identity verification.
+- LiveKit webhook-based participant lifecycle synchronization.
+- More robust reconnect, network-quality and device-selection experiences.
+- Automated tests for meeting creation, joining and room lifecycle.
+- Meeting lifecycle cleanup and retention policies.
+- Optional AI transcription and meeting summaries with explicit participant consent.
+
+## Author
+
+**Aman Yadav**
+
+- GitHub: [@aman07052005](https://github.com/aman07052005)
+- Project repository: [gopratle-connect](https://github.com/aman07052005/gopratle-connect)
+- Live application: [GoPratle Connect](https://gopratle-connect.vercel.app)
+
+---
+
+<div align="center">
+
+**If you find this project interesting, consider giving the repository a star.**
+
+Built with care to make real-time conversations simpler.
+
+</div>
