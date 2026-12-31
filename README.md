@@ -4,7 +4,7 @@
 
 ### Real-time conversations. One link away.
 
-A full-stack, one-to-one video meeting application with shareable meeting rooms, live audio/video, screen sharing and in-call chat.
+A full-stack video meeting application supporting up to five participants per room, with shareable meeting links, live audio/video, screen sharing and in-call chat.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20App-14B8A6?style=for-the-badge&logo=vercel&logoColor=white)](https://gopratle-connect.vercel.app)
 [![GitHub](https://img.shields.io/badge/GitHub-Source%20Code-181717?style=for-the-badge&logo=github)](https://github.com/aman07052005/gopratle-connect)
@@ -17,7 +17,7 @@ A full-stack, one-to-one video meeting application with shareable meeting rooms,
 
 ## Overview
 
-**GoPratle Connect** makes it easy to start a private one-to-one video conversation. A host creates a meeting, shares its invite URL, and another participant joins through the link. The meeting interface provides the essential controls needed during a call.
+**GoPratle Connect** makes it easy to start a private video meeting with up to five participants. A host creates a room, shares its invite URL, and participants join through the link or room code. The meeting interface provides live audio/video and essential collaboration controls.
 
 The project combines a React frontend, an Express API, MongoDB persistence, LiveKit-powered real-time media and Socket.IO communication.
 
@@ -44,14 +44,20 @@ The project combines a React frontend, an Express API, MongoDB persistence, Live
 | Feature | Description |
 |---|---|
 | **Create a meeting** | Generate a unique meeting room from the landing page. |
-| **Invite links** | Share a room URL so another participant can join. |
-| **Join a meeting** | Join with an invitation URL or room code. |
-| **Real-time audio & video** | LiveKit-powered media rooms for browser-based calls. |
+| **Invite links** | Share a room URL so up to five participants can join. |
+| **Join a meeting** | Join with an invitation URL or room code, subject to the five-participant room limit. |
+| **Real-time audio & video** | LiveKit-powered group video rooms for up to five participants. |
 | **Microphone controls** | Mute and unmute during a call. |
 | **Camera controls** | Enable or disable the camera. |
 | **Screen sharing** | Share your screen during a meeting. |
 | **In-call chat** | Access chat from the meeting interface. |
 | **Responsive interface** | Dedicated lobby, invite and meeting-room experiences. |
+
+## Meeting Capacity
+
+Each meeting supports a maximum of **five active participants** (one host and up to four guests). The Express API enforces this limit when issuing join tokens, so a sixth participant is rejected with an HTTP `409 Conflict` response. Participants who have left the room are not counted toward the active-participant limit.
+
+The media session is powered by LiveKit; actual concurrent usage is also subject to the limits and quotas of the configured LiveKit plan.
 
 ## Tech Stack
 
@@ -98,13 +104,14 @@ flowchart TD
 
 ### Meeting flow
 
-1. A participant enters a display name and creates a meeting.
+1. A host enters a display name and creates a meeting.
 2. The frontend requests a new room from the Express API.
 3. The API creates the meeting record and returns the room details and invite URL.
-4. The host shares the invite URL with another participant.
-5. The participant opens the link and submits a display name.
-6. The backend issues the LiveKit connection token.
-7. Both participants connect to the same LiveKit room and communicate through the meeting UI.
+4. The host shares the invite URL or room code with up to four other participants.
+5. Each participant opens the link and submits a display name.
+6. The backend checks the room's active participant count and rejects a new join when five participants are already active.
+7. For an allowed participant, the backend issues a LiveKit connection token.
+8. Participants connect to the same LiveKit room and communicate through the meeting UI.
 
 ## Getting Started
 
@@ -234,7 +241,8 @@ gopratle-connect/
 - **Separated frontend and backend:** React handles the user experience while Express exposes the application API.
 - **Dedicated media infrastructure:** LiveKit handles real-time media transport rather than routing video streams through the application server.
 - **Persistent data layer:** MongoDB stores application records independently of the frontend deployment.
-- **Shareable room workflow:** Unique room identifiers make it straightforward to invite another participant.
+- **Five-person room capacity:** The backend enforces a maximum of five active participants per meeting and returns a conflict response when the room is full.
+- **Shareable room workflow:** Unique room identifiers make it straightforward to invite participants.
 - **Independent deployments:** Frontend and backend can be built and deployed separately.
 
 ## Future Improvements
