@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="24" y1="16" x2="232" y2="244" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14283D"/><stop offset="1" stop-color="#080E1C"/>
+    </linearGradient>
+    <linearGradient id="body" x1="56" y1="72" x2="205" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#27E0D0"/><stop offset=".52" stop-color="#398CF4"/><stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="34" y1="54" x2="226" y2="202" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#39E5DC"/><stop offset=".55" stop-color="#438BFF"/><stop offset="1" stop-color="#C16BFF"/>
+    </linearGradient>
+    <filter id="glow" x="14" y="28" width="228" height="200" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="9" result="blur"/><feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#bg)"/>
+  <rect x="8.75" y="8.75" width="238.5" height="238.5" rx="57.25" stroke="#7DD3FC" stroke-opacity=".18" stroke-width="1.5"/>
+  <path d="M47 130C47 84 82 49 128 49c37 0 68 24 78 58" stroke="url(#orbit)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M209 126c0 46-35 81-81 81-37 0-68-24-78-58" stroke="url(#orbit)" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+  <g filter="url(#glow)" opacity=".32"><rect x="48" y="76" width="160" height="112" rx="30" fill="url(#body)"/></g>
+  <rect x="48" y="76" width="160" height="112" rx="30" fill="#101D32" stroke="url(#body)" stroke-width="5"/>
+  <path d="M208 111l25-17c5-3 11 0 11 6v64c0 6-6 9-11 6l-25-17v-42Z" fill="url(#body)" stroke="#7C8BFF" stroke-opacity=".45" stroke-width="2"/>
+  <circle cx="128" cy="111" r="14" fill="#F5FBFF"/>
+  <circle cx="91" cy="119" r="10" fill="#C7F7F3"/>
+  <circle cx="165" cy="119" r="10" fill="#E7D8FF"/>
+  <path d="M99 157c2-18 13-29 29-29s27 11 29 29c.4 4-2.7 7-6.5 7h-45c-3.8 0-7-3-6.5-7Z" fill="#F5FBFF"/>
+  <path d="M69 155c1.4-13 9.5-21 21-21 5 0 9.3 1.5 12.7 4.4-4.2 5.2-6.9 11.5-7.9 18.6H75c-3.6 0-6.4-2.8-6-6Z" fill="#BDF3EF"/>
+  <path d="M187 155c-1.4-13-9.5-21-21-21-5 0-9.3 1.5-12.7 4.4 4.2 5.2 6.9 11.5 7.9 18.6H181c3.6 0 6.4-2.8 6-6Z" fill="#E0D2FF"/>
+  <circle cx="196" cy="54" r="4" fill="#8DEFE0"/><circle cx="58" cy="204" r="3" fill="#A78BFA"/>
+</svg>
