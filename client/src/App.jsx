@@ -7,7 +7,7 @@ import '@livekit/components-styles';
 const API = import.meta.env.VITE_API_URL;
 
 function Brand() {
-  return <Link to="/" className="brand"><span className="brand-mark">G</span><span>GoPratle<span className="brand-accent">Connect</span></span></Link>;
+  return <Link to="/" className="brand" aria-label="GoPratle Connect home"><img className="brand-logo" src="/brand-icon.svg" alt="" /><span>GoPratle<span className="brand-accent">Connect</span></span></Link>;
 }
 
 function Home() {
@@ -38,9 +38,9 @@ function Home() {
     <header className="topbar"><Brand /><div className="topbar-right"><span className="online-dot" /> Simple. Private. Connected.</div></header>
     <section className="hero-grid">
       <div className="hero-copy">
-        <div className="eyebrow"><span className="eyebrow-line" /> ONE-TO-ONE VIDEO MEETINGS</div>
+        <div className="eyebrow"><span className="eyebrow-line" /> GROUP VIDEO MEETINGS</div>
         <h1>Good conversations<br />start with <span>one click.</span></h1>
-        <p className="hero-description">Bring people closer, wherever they are. Start a face-to-face conversation in seconds with a simple meeting link.</p>
+        <p className="hero-description">Bring people closer, wherever they are. Start a face-to-face conversation with up to five people in seconds using one simple meeting link.</p>
         <div className="hero-points"><span><i>✓</i> Crystal-clear video</span><span><i>✓</i> Instant meeting rooms</span><span><i>✓</i> Easy link sharing</span></div>
         <div className="hero-visual"><div className="visual-glow" /><div className="visual-card">
           <div className="visual-top"><span className="visual-live"><b /> LIVE PREVIEW</span><span>•••</span></div>
