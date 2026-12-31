@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/gopratle-connect-icon.svg" alt="GoPratle Connect premium app icon" width="112" />
+
 # GoPratle Connect
 
 ### Real-time conversations. One link away.
