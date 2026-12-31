@@ -6,7 +6,7 @@
 
 ### Real-time conversations. One link away.
 
-A full-stack video meeting application supporting up to five participants per room, with shareable meeting links, live audio/video, screen sharing and in-call chat.
+A full-stack video meeting application for groups of up to five, featuring a polished meeting lobby, shareable room links, a pre-join camera and microphone check, device selection, live audio/video, screen sharing and in-call chat.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20App-14B8A6?style=for-the-badge&logo=vercel&logoColor=white)](https://gopratle-connect.vercel.app)
 [![GitHub](https://img.shields.io/badge/GitHub-Source%20Code-181717?style=for-the-badge&logo=github)](https://github.com/aman07052005/gopratle-connect)
@@ -19,7 +19,7 @@ A full-stack video meeting application supporting up to five participants per ro
 
 ## Overview
 
-**GoPratle Connect** makes it easy to start a private video meeting with up to five participants. A host creates a room, shares its invite URL, and participants join through the link or room code. The meeting interface provides live audio/video and essential collaboration controls.
+**GoPratle Connect** makes it easy to start a private video meeting with up to five participants. A host creates a room, shares its invite URL, and guests join through the link or room code. Before entering, each participant can check their camera and microphone, select available devices, and preview their camera locally. The meeting interface then provides LiveKit-powered audio/video and essential collaboration controls.
 
 The project combines a React frontend, an Express API, MongoDB persistence, LiveKit-powered real-time media and Socket.IO communication.
 
@@ -31,7 +31,7 @@ The project combines a React frontend, an Express API, MongoDB persistence, Live
 
 <img src="docs/screenshots/homepage.png" alt="GoPratle Connect meeting lobby" width="100%"/>
 
-*Create a meeting or join an existing room using an invitation link or room code.*
+*A branded meeting lobby to create a room or join with an invitation link or room code.*
 
 ### Live Meeting Room
 
@@ -54,6 +54,24 @@ The project combines a React frontend, an Express API, MongoDB persistence, Live
 | **Screen sharing** | Share your screen during a meeting. |
 | **In-call chat** | Access chat from the meeting interface. |
 | **Responsive interface** | Dedicated lobby, invite and meeting-room experiences. |
+| **Pre-join device check** | Preview your camera locally before entering a meeting. |
+| **Camera and microphone selection** | Choose an available camera and microphone from the pre-join screen. |
+| **Device toggles** | Turn camera and microphone on or off before joining. |
+| **Branded loading states** | Consistent GoPratle Connect loading screens while creating a room and connecting to LiveKit. |
+| **Privacy-aware preview** | The pre-join camera preview is local and is not shared with meeting participants until you join. |
+
+## Pre-Meeting Experience
+
+The invitation screen includes a device check before a participant enters the room:
+
+- **Camera preview:** Start a local camera preview to check framing and lighting.
+- **Device selection:** Choose from cameras and microphones exposed by the browser.
+- **Quick controls:** Toggle camera and microphone before joining.
+- **Permission feedback:** Clear guidance is shown when browser permissions are blocked or a device is unavailable.
+- **Private by design:** The preview stream stays in the browser and is stopped when the pre-join screen is unmounted. The actual meeting media starts after joining through LiveKit.
+- **Branded connection states:** The app displays a branded loading screen while creating a meeting or establishing the LiveKit connection.
+
+Camera and microphone access requires a supported browser and a secure context (HTTPS, or localhost during local development). Device names may only become available after the user grants browser permission.
 
 ## Meeting Capacity
 
@@ -244,7 +262,7 @@ gopratle-connect/
 - **Dedicated media infrastructure:** LiveKit handles real-time media transport rather than routing video streams through the application server.
 - **Persistent data layer:** MongoDB stores application records independently of the frontend deployment.
 - **Five-person room capacity:** The backend enforces a maximum of five active participants per meeting and returns a conflict response when the room is full.
-- **Shareable room workflow:** Unique room identifiers make it straightforward to invite participants.
+- **Shareable room workflow:** Unique room identifiers make it straightforward to invite participants.\n- **Pre-join device readiness:** Participants can check camera and microphone access and select devices before connecting.\n- **Lifecycle-aware media preview:** Local preview tracks are stopped when the pre-join screen is left.
 - **Independent deployments:** Frontend and backend can be built and deployed separately.
 
 ## Future Improvements
