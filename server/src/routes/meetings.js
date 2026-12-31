@@ -5,6 +5,7 @@ import Meeting from '../models/Meeting.js';
 import ChatMessage from '../models/ChatMessage.js';
 
 const router = Router();
+const MAX_PARTICIPANTS = 5;
 
 function requiredString(value, field, max = 80) {
   if (typeof value !== 'string' || !value.trim() || value.trim().length > max) {
@@ -34,11 +35,11 @@ router.post('/:roomName/join', async (req, res, next) => {
     const meeting = await Meeting.findOne({ roomName, status: 'active' });
     if (!meeting) return res.status(404).json({ message: 'Meeting not found or already ended' });
 
-    // One-to-one limit. This is a server-side guard, not just a UI restriction.
+    // Enforce the five-person room limit on the server, not only in the UI.
     const activeCount = meeting.participants.filter(p => !p.leftAt).length;
     const existing = meeting.participants.find(p => p.displayName === displayName && !p.leftAt);
-    if (activeCount >= 2 && !existing) {
-      return res.status(409).json({ message: 'This meeting already has two active participants' });
+    if (activeCount >= MAX_PARTICIPANTS && !existing) {
+      return res.status(409).json({ message: `This meeting is full. A maximum of ${MAX_PARTICIPANTS} participants can join.` });
     }
 
     const identity = existing?.identity ?? randomUUID();
