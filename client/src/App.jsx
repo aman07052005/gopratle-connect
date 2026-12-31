@@ -82,6 +82,7 @@ function Home() {
       <div><span className="feature-icon">★</span><div><strong>Stay in the moment</strong><small>Simple tools that just work</small></div></div>
     </section>
     <footer className="home-footer"><Brand /><span>Built for clear, reliable conversations.</span><span>© {new Date().getFullYear()} GoPratle Connect</span></footer>
+    {busy && <LoadingScreen title="Creating your meeting" detail="Setting up your private room. This usually takes just a moment."/>}
   </main>;
 }
 
