@@ -61,3 +61,55 @@ label{display:block;color:#cbd7e4;font-size:11px;font-weight:600;margin:0 0 8px}
 .call-topbar .brand-logo{width:30px;height:30px;border-radius:9px}
 .home-footer .brand-logo{width:26px;height:26px;border-radius:8px}
 @media(max-width:520px){.brand-logo{width:32px;height:32px}.call-topbar .brand-logo{width:25px;height:25px}}
+
+
+
+/* Pre-meeting device check */
+.invite-layout-preflight{max-width:1120px;grid-template-columns:minmax(260px,.72fr) minmax(420px,1fr);gap:clamp(28px,5vw,68px);align-items:center}
+.preflight-column{display:flex;flex-direction:column;gap:14px;min-width:0}
+.invite-identity-card{padding:22px 24px}
+.invite-identity-card .invite-card-icon{width:36px;height:36px;margin-bottom:12px}
+.invite-identity-card h2{font-size:20px;margin:6px 0 13px}
+.invite-identity-card .primary-button{margin-top:12px;padding:12px}
+.preflight-card{padding:20px;border:1px solid rgba(143,174,202,.2);border-radius:19px;background:linear-gradient(145deg,rgba(23,41,60,.98),rgba(13,25,41,.98));box-shadow:0 20px 55px rgba(0,0,0,.22)}
+.preflight-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.preflight-heading h3{font:700 17px Manrope,sans-serif;color:#edf5fa;margin:5px 0 4px}
+.preflight-heading p{font-size:10px;color:#8197ac;margin:0}
+.preflight-private{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid rgba(112,217,198,.16);border-radius:30px;color:#85cdbf;font-size:7px;letter-spacing:.9px;white-space:nowrap}
+.preflight-private i,.preview-live-indicator i{width:5px;height:5px;border-radius:50%;background:#71dfc4;box-shadow:0 0 8px #71dfc488}
+.preflight-preview{position:relative;overflow:hidden;height:clamp(150px,19vw,220px);min-height:150px;border:1px solid #2b4358;border-radius:13px;background:radial-gradient(ellipse at 50% 35%,#213b51,#0b1422 75%);display:grid;place-items:center}
+.preview-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:0;transition:opacity .25s}
+.preview-video.is-visible{opacity:1}
+.preview-placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;color:#8198ad;font-size:10px}
+.preview-placeholder img{width:48px;height:48px;border-radius:15px;opacity:.8;box-shadow:0 0 35px #4d9ff033}
+.preview-self-label{position:absolute;left:10px;bottom:10px;padding:5px 8px;border:1px solid #ffffff22;border-radius:6px;background:#07111dcc;color:#dce8ef;font-size:8px;letter-spacing:.5px}
+.preview-live-indicator{position:absolute;right:10px;top:10px;display:flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid #ffffff22;border-radius:6px;background:#07111dcc;color:#c9e8df;font-size:7px;letter-spacing:.8px}
+.preflight-device-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.device-field{min-width:0}
+.device-field label{font-size:9px;color:#aebfd0;margin-bottom:6px}
+.device-field select{width:100%;min-width:0;height:37px;padding:0 9px;border:1px solid #30465b;border-radius:8px;background:#0b1726;color:#dce8f0;font:10px 'DM Sans',sans-serif;outline:none}
+.device-field select:focus{border-color:#70d9c6}
+.device-field select:disabled{opacity:.55}
+.preflight-actions{display:flex;align-items:center;gap:7px;margin-top:12px;flex-wrap:wrap}
+.device-toggle,.preview-start-button{min-height:34px;padding:0 10px;border:1px solid #344c61;border-radius:8px;background:#14263a;color:#a9bdce;font-size:9px;font-weight:600;white-space:nowrap}
+.device-toggle span{margin-right:5px;color:#91a7ba}
+.device-toggle.active{border-color:#3c716b;background:#17343a;color:#c7f4e9}
+.device-toggle.active span{color:#7de0cb}
+.preview-start-button{margin-left:auto;border-color:#4b8d83;background:linear-gradient(100deg,#7de0cd,#65c7b9);color:#092420;font-weight:800}
+.preview-start-button:disabled{opacity:.65}
+.preflight-error{margin:10px 0 0;color:#ffaaa9;font-size:9px;line-height:1.5}
+.preflight-note{margin:11px 0 0;color:#71889e;font-size:8px;line-height:1.5}
+.invite-capacity-note{display:flex;align-items:center;gap:8px;margin-top:20px;color:#88a2b7;font-size:10px}
+.invite-capacity-note span{color:#7de0cb}
+.brand-loading{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px;background:rgba(5,11,21,.94);backdrop-filter:blur(18px);text-align:center;animation:loading-fade-in .2s ease-out}
+.loading-glow{position:absolute;width:280px;height:280px;border-radius:50%;background:#358fbb;filter:blur(110px);opacity:.16;pointer-events:none}
+.loading-logo{position:relative;width:88px;height:88px;border-radius:25px;box-shadow:0 12px 45px rgba(63,150,233,.18);animation:loading-float 2.4s ease-in-out infinite}
+.loading-spinner{width:25px;height:25px;margin-top:25px;border:2px solid #29465b;border-top-color:#7ce0ce;border-right-color:#9a7af2;border-radius:50%;animation:spin .8s linear infinite}
+.brand-loading h2{position:relative;margin:18px 0 7px;color:#f0f6fa;font:700 19px Manrope,sans-serif;letter-spacing:-.5px}
+.brand-loading p{position:relative;margin:0;color:#8ca2b6;font-size:11px;line-height:1.6}
+.loading-footnote{position:relative;margin-top:34px;color:#587287;font-size:7px;letter-spacing:1.5px}
+.loading-footnote i{display:inline-block;width:4px;height:4px;margin:0 7px 1px;border-radius:50%;background:#6ed9c5}
+@keyframes loading-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes loading-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:900px){.invite-layout-preflight{grid-template-columns:1fr;max-width:600px;gap:24px;padding:34px 0}.invite-layout-preflight .invite-copy h1{font-size:44px}.invite-layout-preflight .invite-room{margin-top:20px}.preflight-preview{height:220px}}
+@media(max-width:520px){.invite-layout-preflight{padding:28px 0;gap:20px}.invite-layout-preflight .invite-copy h1{font-size:38px}.preflight-card{padding:15px}.preflight-heading{flex-direction:column;gap:8px}.preflight-private{align-self:flex-start}.preflight-preview{height:190px}.preflight-device-grid{grid-template-columns:1fr}.preflight-actions{gap:6px}.device-toggle,.preview-start-button{font-size:8px;padding:0 8px}.preview-start-button{margin-left:0;flex:1}.brand-loading h2{font-size:17px}}
