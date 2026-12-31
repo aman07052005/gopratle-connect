@@ -39,6 +39,27 @@ The project combines a React frontend, an Express API, MongoDB persistence, Live
 
 *Live meeting interface with participant tiles and in-call controls. Participant video has been blurred for privacy.*
 
+### Pre-Join Device Check
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/pre-join-device-check.webp" alt="GoPratle Connect pre-join screen with local camera preview enabled" width="100%" />
+      <strong>Camera enabled</strong>
+      <br />
+      <sub>Preview your camera, choose your input devices, and check your setup before joining.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/pre-join-camera-off.webp" alt="GoPratle Connect pre-join screen with camera disabled and microphone enabled" width="100%" />
+      <strong>Camera disabled</strong>
+      <br />
+      <sub>Turn the camera off while keeping the microphone ready for the meeting.</sub>
+    </td>
+  </tr>
+</table>
+
+*The pre-join preview is local to the participant's browser. The meeting media session begins after joining.*
+
 </div>
 
 ## Features
